@@ -50,6 +50,7 @@ jobs:
     with:
       app_name: ${{ vars.APP_NAME }}
       environment: ${{ vars.PIPELINE_ENV_HML || 'hml' }}
+      use_tailscale: ${{ vars.USE_TAILSCALE == 'true' }}
       working_directory: .
       node_version: ${{ vars.NODE_VERSION || '22' }}
       package_manager: ${{ vars.PACKAGE_MANAGER || 'npm' }}
@@ -72,4 +73,5 @@ jobs:
       PEM_KEY: ${{ secrets.PEM_KEY }}
       DEPLOY_REGISTRY_USERNAME: ${{ secrets.DEPLOY_REGISTRY_USERNAME }}
       DEPLOY_REGISTRY_PASSWORD: ${{ secrets.DEPLOY_REGISTRY_PASSWORD }}
+      TS_AUTHKEY: ${{ secrets.TS_AUTHKEY }}
       DOCKER_RUN_ENVS_FILE: ${{ secrets.DOCKER_RUN_ENVS_FILE }}
